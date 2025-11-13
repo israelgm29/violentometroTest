@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Violentómetro - Resultados</title>
+    <h:outputStylesheet library="css" name="output.css"/>
+</h:head>
+<h:body>
+    <div class="min-h-screen bg-base-200">
+        <div class="container mx-auto px-4 py-12 max-w-4xl">
+            
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <div class="badge badge-success badge-lg mb-4">Evaluación Completa</div>
+                <h1 class="text-5xl font-bold mb-4">Resultados</h1>
+            </div>
+            
+            <!-- Main Info -->
+            <div class="card bg-base-100 shadow-md mb-8">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6">¿Qué hacer ahora?</h2>
+                    
+                    <p class="text-base-content/70 mb-6">
+                        Si identificaste alguna de las situaciones presentadas, 
+                        es importante que sepas que:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-base-200 rounded-lg">
+                            <div class="font-semibold mb-1">No estás sola/o</div>
+                            <p class="text-sm text-base-content/60">Hay personas que pueden ayudarte</p>
+                        </div>
+                        
+                        <div class="p-4 bg-base-200 rounded-lg">
+                            <div class="font-semibold mb-1">No es tu culpa</div>
+                            <p class="text-sm text-base-content/60">La violencia es responsabilidad del agresor</p>
+                        </div>
+                        
+                        <div class="p-4 bg-base-200 rounded-lg">
+                            <div class="font-semibold mb-1">Tienes derechos</div>
+                            <p class="text-sm text-base-content/60">Derecho a vivir sin violencia</p>
+                        </div>
+                        
+                        <div class="p-4 bg-base-200 rounded-lg">
+                            <div class="font-semibold mb-1">Hay apoyo disponible</div>
+                            <p class="text-sm text-base-content/60">Instituciones listas para ayudarte</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recursos -->
+            <div class="card bg-base-100 shadow-md mb-8">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6">Recursos de ayuda</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- ECU 911 -->
+                        <div class="flex items-center justify-between p-4 bg-error/5 rounded-lg border-l-4 border-error">
+                            <div>
+                                <div class="font-bold text-lg">ECU 911</div>
+                                <div class="text-sm text-base-content/60">Sistema Integrado de Seguridad</div>
+                            </div>
+                            <div class="badge badge-error badge-lg">911</div>
+                        </div>
+                        
+                        <!-- Fiscalía -->
+                        <div class="flex items-center justify-between p-4 bg-primary/5 rounded-lg border-l-4 border-primary">
+                            <div>
+                                <div class="font-bold text-lg">Fiscalía General</div>
+                                <div class="text-sm text-base-content/60">Denuncias de violencia</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-bold">1800-DELITO</div>
+                                <div class="text-xs text-base-content/60">(335486)</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Ministerio -->
+                        <div class="flex items-center justify-between p-4 bg-secondary/5 rounded-lg border-l-4 border-secondary">
+                            <div>
+                                <div class="font-bold">Ministerio de la Mujer</div>
+                                <div class="text-sm text-base-content/60">Asesoría y orientación</div>
+                            </div>
+                            <div class="font-bold">1800-456789</div>
+                        </div>
+                        
+                        <!-- Defensoría -->
+                        <div class="flex items-center justify-between p-4 bg-accent/5 rounded-lg border-l-4 border-accent">
+                            <div>
+                                <div class="font-bold">Defensoría Pública</div>
+                                <div class="text-sm text-base-content/60">Asesoría legal gratuita</div>
+                            </div>
+                            <div class="font-bold">1800-335376</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alerta -->
+            <div class="alert alert-warning mb-8">
+                <div>
+                    <div class="font-bold">Importante</div>
+                    <div class="text-sm">
+                        Si estás en peligro inmediato, llama al 911. 
+                        La violencia tiende a incrementarse con el tiempo.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botón -->
+            <div class="text-center">
+                <h:form>
+                    <h:commandButton value="Volver al inicio" 
+                                    action="index?faces-redirect=true"
+                                    styleClass="btn btn-primary btn-lg"/>
+                </h:form>
+            </div>
+            
+            <!-- Footer -->
+            <div class="mt-8 text-center text-sm text-base-content/60">
+                <p>La información proporcionada es confidencial</p>
+            </div>
+            
+        </div>
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:pt="jakarta.faces.passthrough">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Violentómetro</title>
+    <h:outputStylesheet library="css" name="output.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</h:head>
+<h:body>
+    <div class="min-h-screen bg-base-200">
+        <div class="container mx-auto px-4 py-12 max-w-3xl">
+            
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-5xl font-bold mb-4">Violentómetro</h1>
+                <p class="text-xl text-base-content/60">Identifica señales de violencia en tu relación</p>
+            </div>
+            
+            <!-- Info Section -->
+            <div class="card bg-base-100 shadow-md mb-8">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl">¿Qué es?</h2>
+                    <p class="text-base-content/70">
+                        Una herramienta que te ayuda a identificar los diferentes niveles 
+                        de violencia que pueden presentarse en una relación de pareja.
+                    </p>
+                    
+                    <div class="divider"></div>
+                    
+                    <!-- Niveles -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <div class="text-center p-4 rounded-lg bg-success/10">
+                            <div class="text-sm font-semibold text-success">ALERTA</div>
+                        </div>
+                        <div class="text-center p-4 rounded-lg bg-warning/10">
+                            <div class="text-sm font-semibold text-warning">CUIDADO</div>
+                        </div>
+                        <div class="text-center p-4 rounded-lg bg-orange-500/10">
+                            <div class="text-sm font-semibold text-orange-600">AYUDA</div>
+                        </div>
+                        <div class="text-center p-4 rounded-lg bg-error/10">
+                            <div class="text-sm font-semibold text-error">REACCIONA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Form -->
+            <div class="card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title text-2xl mb-6">Información básica</h2>
+                    
+                    <div class="alert alert-info mb-6">
+                        <span>Esta información es confidencial</span>
+                    </div>
+                    
+                    <h:form id="datosForm">
+                        <!-- Edad -->
+                        <div class="form-control mb-6">
+                            <label class="label">
+                                <span class="label-text font-medium">Edad</span>
+                            </label>
+                            <h:inputText id="edad" 
+                                        value="#{usuarioBean.edad}" 
+                                        required="true" 
+                                        requiredMessage="La edad es requerida"
+                                        styleClass="input input-bordered w-full"
+                                        pt:placeholder="Ej: 25">
+                                <f:validateLongRange minimum="10" maximum="120"/>
+                            </h:inputText>
+                            <h:message for="edad" styleClass="label-text-alt text-error mt-1"/>
+                        </div>
+                        
+                        <!-- Discapacidad -->
+                        <div class="form-control mb-6">
+                            <label class="label">
+                                <span class="label-text font-medium">¿Tienes alguna discapacidad?</span>
+                            </label>
+                            <div class="join">
+                                <h:selectOneRadio id="discapacidad" 
+                                                  value="#{usuarioBean.discapacidad}"
+                                                  layout="pageDirection"
+                                                  styleClass="join">
+                                    <f:selectItem itemValue="No" itemLabel="No"/>
+                                    <f:selectItem itemValue="Sí" itemLabel="Sí"/>
+                                    <f:ajax render="tipoDiscapacidadPanel"/>
+                                </h:selectOneRadio>
+                            </div>
+                        </div>
+                        
+                        <!-- Tipo Discapacidad -->
+                        <h:panelGroup id="tipoDiscapacidadPanel">
+                            <div class="form-control mb-6" style="#{usuarioBean.discapacidad eq 'Sí' ? '' : 'display:none;'}">
+                                <label class="label">
+                                    <span class="label-text font-medium">Tipo de discapacidad</span>
+                                </label>
+                                <h:selectOneMenu id="tipoDiscapacidad" 
+                                               value="#{usuarioBean.tipoDiscapacidad}"
+                                               styleClass="select select-bordered w-full">
+                                    <f:selectItem itemValue="" itemLabel="Selecciona..."/>
+                                    <f:selectItem itemValue="Física" itemLabel="Física"/>
+                                    <f:selectItem itemValue="Intelectual" itemLabel="Intelectual"/>
+                                    <f:selectItem itemValue="Visual" itemLabel="Visual"/>
+                                    <f:selectItem itemValue="Auditiva" itemLabel="Auditiva"/>
+                                    <f:selectItem itemValue="Psicosocial" itemLabel="Psicosocial"/>
+                                </h:selectOneMenu>
+                            </div>
+                        </h:panelGroup>
+                        
+                        <!-- Sexo -->
+                        <div class="form-control mb-6">
+                            <label class="label">
+                                <span class="label-text font-medium">Sexo</span>
+                            </label>
+                            <div class="join">
+                                <h:selectOneRadio id="sexo" 
+                                                  value="#{usuarioBean.sexo}"
+                                                  required="true"
+                                                  requiredMessage="El sexo es requerido"
+                                                  layout="pageDirection"
+                                                  styleClass="join">
+                                    <f:selectItem itemValue="Hombre" itemLabel="Hombre"/>
+                                    <f:selectItem itemValue="Mujer" itemLabel="Mujer"/>
+                                    <f:selectItem itemValue="Otro" itemLabel="Otro"/>
+                                </h:selectOneRadio>
+                            </div>
+                            <h:message for="sexo" styleClass="label-text-alt text-error mt-1"/>
+                        </div>
+                        
+                        <!-- Ciudad -->
+                        <div class="form-control mb-8">
+                            <label class="label">
+                                <span class="label-text font-medium">Ciudad</span>
+                            </label>
+                            <h:inputText id="ciudad" 
+                                        value="#{usuarioBean.ciudad}"
+                                        required="true"
+                                        requiredMessage="La ciudad es requerida"
+                                        styleClass="input input-bordered w-full"
+                                        pt:placeholder="Ej: Quito"/>
+                            <h:message for="ciudad" styleClass="label-text-alt text-error mt-1"/>
+                        </div>
+                        
+                        <h:commandButton value="Comenzar" 
+                                        action="#{usuarioBean.guardarDatos}"
+                                        styleClass="btn btn-primary btn-block btn-lg"/>
+                    </h:form>
+                </div>
+            </div>
+            
+            <!-- Emergency -->
+            <div class="mt-8 text-center">
+                <div class="badge badge-error badge-lg gap-2">
+                    Emergencia: 911
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</h:body>
+</html>

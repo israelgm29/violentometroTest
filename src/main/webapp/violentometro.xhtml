@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Violentómetro - Nivel #{violentometroBean.pagina}</title>
+    <h:outputStylesheet library="css" name="output.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</h:head>
+<h:body>
+    <f:metadata>
+        <f:viewParam name="view" value="#{violentometroBean.vista}"/>
+        <f:viewParam name="p" value="#{violentometroBean.pagina}"/>
+    </f:metadata>
+    
+    <div class="min-h-screen bg-base-200">
+        <div class="container mx-auto px-4 py-8 max-w-3xl animate__animated animate__fadeInLeft">
+            
+            <!-- Progress -->
+            <div class="mb-8">
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="font-medium">Nivel #{violentometroBean.pagina} de 4</span>
+                    <span class="text-base-content/60">#{violentometroBean.pagina * 25}%</span>
+                </div>
+                <progress class="progress progress-primary w-full" 
+                         value="#{violentometroBean.pagina * 25}" 
+                         max="100"></progress>
+            </div>
+            
+            <!-- Nivel Badge -->
+            <div class="text-center mb-8">
+                <div class="badge badge-lg gap-2 mb-3
+                            #{violentometroBean.pagina eq 1 ? 'badge-success' : 
+                              violentometroBean.pagina eq 2 ? 'badge-warning' : 
+                              violentometroBean.pagina eq 3 ? 'badge-error' : 'badge-error'}">
+                    Nivel #{violentometroBean.pagina}
+                </div>
+                <h1 class="text-4xl font-bold">#{violentometroBean.nivelActual}</h1>
+            </div>
+            
+            <!-- Instrucciones -->
+            <div class="alert mb-6">
+                <span>Marca las situaciones que has experimentado</span>
+            </div>
+            
+            <!-- Situaciones -->
+            <h:form id="situacionesForm">
+                <div class="card bg-base-100 shadow-md mb-6 animate__animated animate__fadeInUp">
+                    <div class="card-body p-0">
+                        <ui:repeat value="#{violentometroBean.situacionesActuales}" var="situacion" varStatus="status">
+                            <label class="flex items-center gap-4 p-5 cursor-pointer hover:bg-base-200 transition-colors
+                                          #{not status.last ? 'border-b border-base-300' : ''}">
+                                <h:selectBooleanCheckbox 
+                                    value="#{situacion.seleccionada}"
+                                    styleClass="checkbox checkbox-primary">
+                                    <f:ajax/>
+                                </h:selectBooleanCheckbox>
+                                <span class="flex-1">#{situacion.descripcion}</span>
+                            </label>
+                        </ui:repeat>
+                    </div>
+                </div>
+                
+                <!-- Navegación -->
+                <div class="flex justify-between gap-4">
+                    <h:commandButton value="Anterior" 
+                                    action="#{violentometroBean.anterior}"
+                                    rendered="#{violentometroBean.pagina gt 1}"
+                                    styleClass="btn btn-ghost"/>
+                    
+                    <div class="flex-1"></div>
+                    
+                    <h:commandButton value="Siguiente" 
+                                    action="#{violentometroBean.siguiente}"
+                                    rendered="#{violentometroBean.pagina lt 4}"
+                                    styleClass="btn btn-primary"/>
+                    
+                    <h:commandButton value="Ver Resultados" 
+                                    action="#{violentometroBean.siguiente}"
+                                    rendered="#{violentometroBean.pagina eq 4}"
+                                    styleClass="btn btn-primary"/>
+                </div>
+            </h:form>
+            
+            <!-- Info -->
+            <div class="mt-8 p-6 bg-base-100 rounded-lg text-center">
+                <p class="text-base-content/70">
+                    Ninguna forma de violencia es aceptable
+                </p>
+            </div>
+            
+            <!-- Emergency -->
+            <div class="mt-6 text-center">
+                <div class="badge badge-error gap-2">
+                    Emergencia: 911 · 1800-DELITO
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</h:body>
+</html>

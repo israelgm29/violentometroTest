@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.17",
+    "daisyui": "^5.5.3",
+    "tailwindcss": "^4.1.17"
+  },
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/main/webapp/resources/css/app.css -o ./src/main/webapp/resources/css/output.css"
+  }
+}
